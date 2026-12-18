@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ကျွန်ုပ်၏ ကိုယ်ပိုင် App များနှင့် နည်းပညာအကြောင်း မျှဝေရာ Website">
+  <title>My App Hub | ကိုယ်ပိုင် Website</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #141c31; --panel2: #1b2742;
+      --text: #f4f7ff; --muted: #aab5cc; --accent: #6c8cff;
+      --accent2: #35d6b0; --line: rgba(255,255,255,.1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: system-ui, "Noto Sans Myanmar", sans-serif;
+      background: radial-gradient(circle at top right, #1d2b55 0, var(--bg) 42%);
+      color: var(--text); line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 92%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px);
+      background: rgba(11,16,32,.82); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .logo { font-weight: 850; font-size: 1.25rem; letter-spacing: .3px; }
+    .logo span { color: var(--accent2); }
+    .navlinks { display: flex; gap: 20px; color: var(--muted); font-size: .95rem; }
+    .navlinks a:hover { color: white; }
+    .hero { padding: 78px 0 58px; text-align: center; }
+    .tag { display: inline-block; padding: 5px 13px; border: 1px solid var(--line); border-radius: 30px; color: var(--accent2); background: #15263a; font-size: .88rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3.7rem); line-height: 1.2; margin: 20px 0 14px; }
+    .hero p { max-width: 680px; margin: 0 auto 25px; color: var(--muted); }
+    .btn { display: inline-block; padding: 11px 19px; border-radius: 12px; background: var(--accent); color: white; font-weight: 700; border: 0; cursor: pointer; }
+    .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .btn.secondary { background: var(--panel2); border: 1px solid var(--line); }
+    section { padding: 42px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin-bottom: 20px; }
+    h2 { font-size: 1.7rem; margin: 0; }
+    .muted { color: var(--muted); }
+    .tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
+    input, select {
+      background: var(--panel); border: 1px solid var(--line); color: var(--text);
+      border-radius: 11px; padding: 11px 13px; font: inherit; outline: none;
+    }
+    input { flex: 1; min-width: 190px; }
+    select { min-width: 145px; }
+    .categories { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 20px; }
+    .chip { border: 1px solid var(--line); color: var(--muted); background: var(--panel); padding: 7px 14px; border-radius: 30px; cursor: pointer; }
+    .chip.active, .chip:hover { color: white; background: #293b68; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card { background: linear-gradient(145deg, var(--panel), #11192b); border: 1px solid var(--line); border-radius: 18px; padding: 19px; display: flex; flex-direction: column; min-height: 255px; }
+    .app-icon { width: 52px; height: 52px; display: grid; place-items: center; font-size: 1.6rem; border-radius: 15px; background: #293b68; margin-bottom: 12px; }
+    .card h3 { margin: 0 0 5px; font-size: 1.15rem; }
+    .card p { color: var(--muted); margin: 0 0 13px; font-size: .94rem; }
+    .meta { color: #91a3c7; font-size: .82rem; margin-bottom: 14px; }
+    .card .btn { margin-top: auto; text-align: center; }
+    .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+    .feature { display: flex; gap: 12px; margin: 12px 0; }
+    .feature b { color: var(--accent2); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); text-align: center; font-size: .9rem; margin-top: 35px; }
+    .empty { grid-column: 1/-1; text-align: center; padding: 30px; color: var(--muted); background: var(--panel); border-radius: 15px; }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .about { grid-template-columns: 1fr; }
+      .navlinks { gap: 11px; font-size: .85rem; }
+    }
+    @media (max-width: 520px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 12px 0; }
+      .navlinks { width: 100%; justify-content: space-between; }
+      .hero { padding: 55px 0 35px; }
+      .grid { grid-template-columns: 1fr; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">MY <span>APP HUB</span></a>
+      <div class="navlinks">
+        <a href="#apps">Apps</a><a href="#categories">Categories</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <span class="tag">ကိုယ်ပိုင် App များ စုစည်းရာ</span>
+      <h1>အသုံးဝင်တဲ့ App တွေကို<br>တစ်နေရာတည်းမှာ ရယူလိုက်ပါ</h1>
+      <p>ကျွန်ုပ်ဖန်တီးထားသော App များ၊ အသုံးပြုပုံလမ်းညွှန်များနှင့် နည်းပညာဆိုင်ရာ အကြောင်းအရာများကို ဒီ Website မှာ မျှဝေပေးထားပါတယ်။</p>
+      <a class="btn" href="#apps">App များကြည့်ရန် ↓</a>
+      <a class="btn secondary" href="#about">ကျွန်ုပ်အကြောင်း</a>
+    </section>
+
+    <section class="container" id="apps">
+      <div class="section-head">
+        <div><h2>📱 App များ</h2><div class="muted">Download လုပ်ရန် App ကိုရွေးချယ်ပါ။</div></div>
+        <span class="muted" id="count">App ၆ ခု</span>
+      </div>
+      <div class="tools">
+        <input id="search" type="search" placeholder="App နာမည်၊ အကြောင်းအရာ ရှာရန်..." aria-label="Search apps">
+        <select id="sort" aria-label="Sort apps">
+          <option value="default">မူလအစီအစဉ်</option>
+          <option value="az">နာမည် A-Z</option>
+        </select>
+      </div>
+      <div class="categories" id="categories">
+        <button class="chip active" data-category="all">အားလုံး</button>
+        <button class="chip" data-category="tools">အသုံးဝင် Tools</button>
+        <button class="chip" data-category="social">Social</button>
+        <button class="chip" data-category="games">Games</button>
+        <button class="chip" data-category="education">Education</button>
+      </div>
+      <div class="grid" id="appGrid"></div>
+    </section>
+
+    <section class="container" id="about">
+      <div class="section-head"><div><h2>👋 ကျွန်ုပ်အကြောင်း</h2><div class="muted">Website ပိုင်ရှင်၏ မိတ်ဆက်စာ</div></div></div>
+      <div class="about">
+        <div class="panel">
+          <h3>မင်္ဂလာပါ။ ကျွန်ုပ်ရဲ့ Website မှ ကြိုဆိုပါတယ်။</h3>
+          <p class="muted">ကျွန်ုပ်သည် နည်းပညာနှင့် App Development ကို စိတ်ဝင်စားသူတစ်ဦးဖြစ်ပါတယ်။ အသုံးဝင်တဲ့ Android App များကို ဖန်တီးပြီး လူတိုင်းအတွက် လွယ်ကူစွာ အသုံးပြုနိုင်အောင် မျှဝေဖို့ ဒီ Website ကို ပြုလုပ်ထားပါတယ်။</p>
+          <p class="muted">ဒီစာသားကို ကိုယ့်အကြောင်း၊ ကိုယ့်ရည်ရွယ်ချက်နဲ့ ကိုက်ညီအောင် ပြင်ရေးနိုင်ပါတယ်။</p>
+        </div>
+        <div class="panel">
+          <h3>ဒီ Website မှာ ရနိုင်တာတွေ</h3>
+          <div class="feature"><b>✓</b><span>ကိုယ်ပိုင် App များ Download ရယူနိုင်ခြင်း</span></div>
+          <div class="feature"><b>✓</b><span>App အသုံးပြုပုံနှင့် Feature များ ဖတ်ရှုနိုင်ခြင်း</span></div>
+          <div class="feature"><b>✓</b><span>Category အလိုက် App များ ရှာဖွေနိုင်ခြင်း</span></div>
+          <div class="feature"><b>✓</b><span>အသစ်ထွက် App များကို ကြည့်ရှုနိုင်ခြင်း</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="contact">
+      <div class="panel">
+        <h2>📩 ဆက်သွယ်ရန်</h2>
+        <p class="muted">မေးခွန်းများ၊ အကြံပြုချက်များရှိပါက အောက်ပါလင့်ခ်များမှ ဆက်သွယ်နိုင်ပါတယ်။</p>
+        <div class="contact-links">
+          <a class="btn" href="https://t.me/yourusername" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn secondary" href="mailto:you@example.com">Email</a>
+          <a class="btn secondary" href="https://facebook.com/yourpage" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> My App Hub. All rights reserved.</div></footer>
+
+  <script>
+    // App အသစ်ထည့်ရန် ဒီစာရင်းထဲတွင် object တစ်ခု ထပ်ထည့်ပါ။
+    // download: ကိုယ့် APK link သို့မဟုတ် Play Store link ထည့်ပါ။
+    const apps = [
+      { name: "My Calculator", category: "tools", icon: "🧮", version: "1.0.0", description: "နေ့စဉ်တွက်ချက်မှုများအတွက် ရိုးရှင်းပြီး အသုံးဝင်သော Calculator App ဖြစ်ပါတယ်။", download: "#", label: "ဥပမာ App" },
+      { name: "Smart Notes", category: "tools", icon: "📝", version: "1.2.0", description: "မှတ်စုများ၊ အကြံဉာဏ်များနှင့် လုပ်စရာစာရင်းများကို စုစည်းမှတ်သားနိုင်ပါတယ်။", download: "#", label: "ဥပမာ App" },
+      { name: "Chat Community", category: "social", icon: "💬", version: "1.0.0", description: "မိတ်ဆွေများနှင့် ဆက်သွယ်ပြီး အကြောင်းအရာများ မျှဝေနိုင်မည့် Social App ဖြစ်ပါတယ်။", download: "#", label: "ဥပမာ App" },
+      { name: "Mini Game", category: "games", icon: "🎮", version: "1.0.0", description: "အားလပ်ချိန်မှာ ပျော်ရွှင်စွာ ကစားနိုင်မည့် ဂိမ်းအသေးစား ဖြစ်ပါတယ်။", download: "#", label: "ဥပမာ App" },
+      { name: "English Learner", category: "education", icon: "📚", version: "1.1.0", description: "အင်္ဂလိပ်စာ ဝေါဟာရနှင့် အခြေခံသင်ခန်းစာများကို လေ့လာနိုင်ပါတယ်။", download: "#", label: "ဥပမာ App" },
+      { name: "QR Scanner", category: "tools", icon: "▦", version: "1.0.0", description: "QR Code များကို ဖတ်ရှုနိုင်ရန် ရည်ရွယ်ထားသော အသုံးဝင် Tool App ဖြစ်ပါတယ်။", download: "#", label: "ဥပမာ App" }
+    ];
+
+    const categoryNames = { tools: "အသုံးဝင် Tools", social: "Social", games: "Games", education: "Education" };
+    const grid = document.getElementById("appGrid");
+    const search = document.getElementById("search");
+    const sort = document.getElementById("sort");
+    let activeCategory = "all";
+
+    function renderApps() {
+      let list = apps.filter(app => {
+        const text = (app.name + " " + app.description + " " + categoryNames[app.category]).toLowerCase();
+        return (activeCategory === "all" || app.category === activeCategory) &&
+               text.includes(search.value.trim().toLowerCase());
+      });
+      if (sort.value === "az") list.sort((a, b) => a.name.localeCompare(b.name));
+      document.getElementById("count").textContent = `App ${list.length} ခု`;
+      grid.innerHTML = list.length ? list.map(app => `
+        <article class="card">
+          <div class="app-icon">${app.icon}</div>
+          <h3>${app.name}</h3>
+          <p>${app.description}</p>
+          <div class="meta">${categoryNames[app.category]} · Version ${app.version} · ${app.label}</div>
+          <a class="btn" href="${app.download}" ${app.download === "#" ? 'aria-disabled="true" onclick="event.preventDefault(); alert(\\'ဒီနေရာမှာ ကိုယ့် App Download Link ကို ထည့်ပေးပါ။\\')"' : 'target="_blank" rel="noopener"'}>Download App ↓</a>
+        </article>`).join("") : '<div class="empty">ရှာဖွေမှုနှင့် ကိုက်ညီသော App မတွေ့ပါ။</div>';
+    }
+
+    document.querySelectorAll(".chip").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        activeCategory = button.dataset.category;
+        renderApps();
+      });
+    });
+    search.addEventListener("input", renderApps);
+    sort.addEventListener("change", renderApps);
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderApps();
+  </script>
+</body>
+</html>
